@@ -9,7 +9,8 @@ B.onclick=()=>busy||open(P.hidden);$('#fbx').onclick=()=>open(false);addEventLis
 addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
 M.oninput=()=>{const r=M.getBoundingClientRect(),n=M.value.length;look(r.x+(n*8)%r.width,r.y+20+Math.min(3,n*8/r.width|0)*22)};
 for(const r of P.querySelectorAll('[name=mood]'))r.onchange=()=>F.dataset.m=r.value;
-setTimeout(()=>{if(P.hidden){F.classList.add('hint');setTimeout(()=>F.classList.remove('hint'),5000)}},3500);
+/* say hello once, after the opening screen so it never covers the words there */
+const hello=()=>{if(scrollY<innerHeight*1.2)return;removeEventListener('scroll',hello);setTimeout(()=>{if(P.hidden){F.classList.add('hint');setTimeout(()=>F.classList.remove('hint'),5000)}},900)};addEventListener('scroll',hello,{passive:true});
 const eat=async text=>{if(calm.matches)return;const a=M.getBoundingClientRect(),b=B.getBoundingClientRect(),n=document.createElement('p');n.className='fly';n.textContent=text;n.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.width}px;height:${a.height}px`;document.body.append(n);$('#fbq').hidden=true;P.style.visibility='hidden';F.classList.add('wide');
 const x=b.x+b.width/2-a.x-a.width/2,y=b.y+b.height*.66-a.y-a.height/2;look(a.x+a.width/2,a.y);
 await n.animate([{transform:'none',borderRadius:'12px'},{transform:`translate(${x*.25}px,${y*.25-46}px) rotate(-9deg) scale(.7)`,borderRadius:'30%',offset:.45},{transform:`translate(${x}px,${y}px) rotate(200deg) scale(.03)`,borderRadius:'50%'}],{duration:850,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).finished;n.remove();F.classList.remove('wide');F.classList.add('chew');await wait(1400);F.classList.remove('chew')};

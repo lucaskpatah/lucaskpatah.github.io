@@ -58,5 +58,12 @@ const words=secs.map(s=>s.querySelector('.say'));
 function showWords(k,q){words.forEach((w,i)=>{let o=0;if(i==k)o=i==0?1-ss(.22,.42,q):i==secs.length-1?ss(.03,.14,q)*(1-ss(.5,.58,q)):ss(.16,.3,q)*(1-ss(.78,.9,q));w.style.opacity=o;w.style.visibility=o<.01?'hidden':'visible';w.style.transform=calm.matches?'':`translateY(${(1-o)*(q<.5?28:-28)}px)`})}
 const jump=i=>i?tops[i]+hs[i]*(i==secs.length-1?.26:.6):0;
 /* keyboard users: bring a focused link's section into view */
-document.addEventListener('focusin',e=>{const i=secs.findIndex(s=>s.contains(e.target));if(i>0&&e.target.matches(':focus-visible')){const q=(scrollY-tops[i])/hs[i];if(q<.3||q>.8)scrollTo(0,jump(i))}});
-document.querySelectorAll('nav a,.me,#again a').forEach(a=>a.addEventListener('click',e=>{const i=secs.findIndex(s=>'#'+s.id==a.getAttribute('href'));if(i<0)return;e.preventDefault();scrollTo({top:jump(i),behavior:calm.matches||Math.abs(jump(i)-scrollY)>innerHeight*9?'auto':'smooth'})}));
+document.addEventListener('focusin',e=>{if(document.body.classList.contains('plain'))return;const i=secs.findIndex(s=>s.contains(e.target));if(i>0&&e.target.matches(':focus-visible')){const q=(scrollY-tops[i])/hs[i];if(q<.3||q>.8)scrollTo(0,jump(i))}});
+document.querySelectorAll('nav a,.me,#again a').forEach(a=>a.addEventListener('click',e=>{const i=secs.findIndex(s=>'#'+s.id==a.getAttribute('href'));if(i<0||document.body.classList.contains('plain'))return;e.preventDefault();history.replaceState(null,'',i?'#'+secs[i].id:location.pathname+location.search);scrollTo({top:jump(i),behavior:calm.matches||Math.abs(jump(i)-scrollY)>innerHeight*9?'auto':'smooth'})}));
+/* a link such as /#about should land where the words are, not on the empty lead-in */
+const land=()=>{if(document.body.classList.contains('plain'))return;const i=secs.findIndex(s=>'#'+s.id==location.hash);if(i>0){measure();scrollTo(0,jump(i));sy=scrollY}};
+/* try early, then again as fonts and images settle, but never once the visitor has started scrolling */
+let moved=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{passive:true,once:true});
+const settle=()=>{if(!moved)land()};requestAnimationFrame(settle);document.fonts&&document.fonts.ready.then(settle);addEventListener('load',()=>{settle();setTimeout(settle,150)});addEventListener('hashchange',land);
+/* no 3D, no problem: show a plain page that still reads well */
+const flat=()=>{document.body.classList.add('plain');document.body.classList.remove('in');for(const w of words)w.removeAttribute('style')};
