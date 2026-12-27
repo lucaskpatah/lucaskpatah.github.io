@@ -14,6 +14,7 @@ One page, no framework. The brain, the particles and the black hole are drawn in
 | `src/base.css`, `src/page.html` | Layout and styles |
 | `src/core.js` | Particle shapes, the optimiser race, scrolling |
 | `src/scene.js` | The brain, the professor and the black hole |
+| `src/feedback.html`, `.css`, `.js` | The feedback creature, sent through Web3Forms |
 | `src/build.py` | Joins everything into `index.html` |
 
 To change something, edit a file in `src`, then run:
