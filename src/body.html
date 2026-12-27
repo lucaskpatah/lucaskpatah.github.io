@@ -1,0 +1,55 @@
+<header><a href="#top" class="me"><span class="long">Machine Learning Research Engineer</span><span class="short">ML Research Engineer</span></a><nav aria-label="Sections"><a href="#noesis">Work</a><a href="#about">About</a><a href="#experience" class="wide">Experience</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="top"><div class="pin"><div class="say"><p>Hi, I'm Lucas. I take AI apart to see how it thinks, then build things with what I find.</p><p>Scroll. It's all in there.</p></div></div></section>
+
+<section id="noesis"><div class="pin"><div class="say"><p class="where">Parietal lobe: space and number</p><h2>Noesis</h2>
+<p>An interactive textbook for AI that you learn with your hands. Drag vectors through 3D space, wire blocks into working circuits, and watch the maths answer back. Every lesson has the matching NumPy code. Six chapters are live, twenty to go.</p>
+<p class="key"><span style="--c:#fff">Gradient descent</span><span style="--c:#ff4a3d">Momentum</span><span style="--c:#ffd23f">Adam</span></p>
+<p class="tools"><b>Built with</b> plain JavaScript, my own 3D scenes and block builder, NumPy, GitHub Actions</p>
+<p class="go"><button type="button" id="drop">Race them again</button><a href="https://licht005.github.io/noesis-compendium-visuals/">Open Noesis</a><a href="https://github.com/Licht005/noesis-compendium-visuals">Code</a></p></div></div></section>
+
+<section id="religionbert"><div class="pin"><div class="say"><p class="where">Hippocampus: memory</p><h2>ReligionBERT</h2>
+<p>BERT reads scripture like a tourist. So I kept training it on 62,197 Bible verses, built a sibling that covers 12 languages, and made three benchmarks to see if it really understood more. Then I tested it cold on five African languages.</p>
+<dl class="num"><div><dt>75.9%</dt><dd>lower perplexity on verses it had never seen</dd></div><div><dt>30,000</dt><dd>more training steps on top of BERT</dd></div></dl>
+<p class="tools"><b>Built with</b> PyTorch, Hugging Face Transformers, BERT, mBERT, XLM-R, Weights &amp; Biases, Groq</p>
+<p class="go"><a href="https://huggingface.co/LucasLicht/religion-bert">Model</a><a href="https://github.com/Licht005/ReligionBERT_DAPT">Code</a></p></div></div></section>
+
+<section id="verdict"><div class="pin"><div class="say"><p class="where">Frontal lobe: judgement</p><h2>Verdict</h2>
+<p>A legal assistant that isn't allowed to make things up. It searches eight Ghanaian laws, answers in plain words, then checks its own quote against the law word for word. A second model checks the meaning. If either check fails, it says it isn't sure.</p>
+<p>It also reads contracts and letters, and it listens and talks, in English, Twi and Ewe.</p>
+<dl class="num"><div><dt>1,373</dt><dd>provisions of law it can search and quote</dd></div><div><dt>2</dt><dd>models that have to agree before you see an answer</dd></div></dl>
+<p class="tools"><b>Built with</b> Next.js, React, TypeScript, Groq, Khaya AI for Twi and Ewe</p>
+<p class="note">In development. No lawyer has reviewed it yet, so it isn't public.</p></div></div></section>
+
+<section id="thesis"><div class="pin"><div class="say"><p class="where">Occipital lobe: seeing</p><h2>ALL-AMG</h2>
+<p>My thesis: a leukaemia model that knows when not to trust its own eyes. One side reads blood cells with a CNN and a Transformer. The other reads blood counts and age. Between them, a learned gate decides how much to believe each one, patient by patient.</p>
+<p>I also try hard to break it. Images get corrupted on purpose, no patient appears in both training and testing, and its explanations are measured, not just shown.</p>
+<p class="tools"><b>Built with</b> PyTorch, timm, MobileNetV2, Transformers, scikit-learn, Grad-CAM, LIME</p>
+<p class="note">In progress. The cells here are drawn, and the patient records in the study are synthetic.</p></div></div></section>
+
+<section id="ewebridge"><div class="pin"><div class="say"><p class="where">Temporal lobe: language</p><h2>EweBridge</h2>
+<p>Can AI-written text teach a translator a language with very little data? I generated 16,720 Ewe sentences, trained on them with a free Colab GPU, and measured what helped. On the way I caught Greek and Hebrew look-alike letters in 327 sentences of a standard benchmark.</p>
+<dl class="num"><div><dt>+2.8</dt><dd>chrF++ into English, and +2.2 into Ewe, over the base model</dd></div><div><dt>19 × 43</dt><dd>models and Ghanaian languages tested in Nsanku, the paper I co-authored</dd></div></dl>
+<p class="tools"><b>Built with</b> NLLB-200, QLoRA, PyTorch, Transformers, Gemini, SacreBLEU</p>
+<p class="go"><a href="https://huggingface.co/spaces/LucasLicht/ewebridge">Try it</a><a href="https://github.com/Licht005/ewebridge">Code</a><a href="https://arxiv.org/abs/2605.04208">Nsanku paper</a></p></div></div></section>
+
+<section id="about"><div class="pin"><div class="say"><h2>About</h2>
+<p>I like the parts of AI most people skip: what really happens inside a transformer, why inference is slow, and how far one small GPU can go.</p>
+<dl class="list"><dt>Models</dt><dd>Multimodal learning, transformer internals, adapting language models</dd><dt>Systems</dt><dd>Inference, GPU efficiency, ML system design</dd><dt>Medicine</dt><dd>Medical AI you can question, brain modelling, simulating disease back to health</dd></dl>
+<p class="tools"><b>Toolbox</b> Python, PyTorch, Hugging Face, NumPy, Pandas, scikit-learn, SQL, Jupyter, QLoRA, RAG, Ollama, Gemini, Groq, JavaScript, TypeScript, React, Next.js</p>
+<p class="go"><button type="button" id="lid" aria-pressed="false">Close his head</button></p></div></div></section>
+
+<section id="super"><div class="pin"><div class="say"><h2>Super&shy;intelligence</h2>
+<p>The small one is ours.</p>
+<p>I want to know what happens when we build one that doesn't have to fit in a skull, and how to understand it when we do. My way in is world models: AI that learns how things move, change and cause each other, not only how we talk about them.</p></div></div></section>
+
+<section id="experience"><div class="pin"><div class="say"><h2>Experience</h2>
+<dl class="list"><dt>Research Assistant</dt><dd>Koforidua Technical University, Jan to Jun 2026. Deep learning for medical imaging and language: model design, experiments and papers.</dd>
+<dt>Machine Learning Engineer</dt><dd>Freelance, Aug 2025 to Jun 2026. Vision, speech and language systems, from raw data to deployment.</dd>
+<dt>Machine Learning Engineer</dt><dd>GhanaNLP, Jul 2025 to Jun 2026. Speech recognition and open-source work for Ghanaian languages.</dd></dl>
+<h3>Education</h3><dl class="list"><dt>B.Tech, AI and Robotics</dt><dd>Koforidua Technical University, 2024 to 2027.</dd></dl></div></div></section>
+
+<section id="contact"><div class="pin"><div class="say"><h2>Come closer</h2><p>I'm Lucas Kpatah, a machine learning research engineer in Ghana. I work on language models, medical AI and what goes on inside a transformer.</p><p>Hard problem, tiny dataset, strange idea? Those are my favourite kinds.</p>
+<p class="go"><a href="mailto:lucaskpatah8@gmail.com">Email me</a><a href="https://github.com/Licht005">GitHub</a><a href="https://www.linkedin.com/in/lucas-kpatah/">LinkedIn</a><a href="https://huggingface.co/LucasLicht">Hugging Face</a><a href="https://docs.google.com/document/d/1jhXlhqbLOCrSLMDeTkt7LWNJfQdY2yTJmcrt9A1pgPs/edit?usp=sharing">CV</a></p>
+<p class="note" id="risk">Keep scrolling at your own risk.</p><p class="go" id="again" hidden><a href="#top">Back to the start</a></p></div></div></section>
+</main>
